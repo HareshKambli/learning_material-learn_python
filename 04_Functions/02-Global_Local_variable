@@ -1,0 +1,62 @@
+
+" Scope of global variable is in entire file "
+" Scope of local varibale is till inside method, loop "
+
+number = 20         # global variable
+def calculate_square():
+    number = 10         # local variable
+    square = number * number
+    print(f"Square = {square}")
+    return square
+
+result = calculate_square()
+print(number)
+
+
+# To use global varibale inside function
+number = 20         # global variable
+def calculate_square():
+    number = 10         # local variable
+    square = number * globals()["number"]
+    print(f"Square = {square}")
+    return square
+
+result = calculate_square()
+print(number)
+
+# globals() returns dictionary with variable name as key and varibales's value as value
+# {"number":20}
+
+
+
+# To modify global keyword inside function
+number = 20         # global variable
+def calculate_square():
+    global number
+    number = 10
+    square = number * number
+    print(f"Square = {square}")
+    return square
+
+result = calculate_square()
+print(number)
+
+
+
+"""
+nonlocal --  this one only appears when you have nested function
+                "nonlocal" letss you modify outer function variable from inner function
+"""
+
+def outer():
+    x = 10
+
+    def inner():
+        nonlocal x
+        x = 20
+        print("inner x = ",x)
+    
+    inner()
+    print("Outer x = ",x)
+
+outer()

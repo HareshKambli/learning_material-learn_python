@@ -1,0 +1,1 @@
+from package_practice.calculator import area_of_rectangle, PI

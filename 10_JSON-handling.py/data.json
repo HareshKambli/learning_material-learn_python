@@ -1,0 +1,16 @@
+
+{
+    "name": "shweta",
+    "age": 31,
+    "skills": [
+        "Java",
+        "Dev",
+        "ML"
+    ],
+    "active": true,
+    "score": null,
+    "address": {
+        "city": "Mumbai",
+        "country": "India"
+    }
+}
